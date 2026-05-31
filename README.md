@@ -1,62 +1,86 @@
-# Qyudal 🗞️
-### Don't just read the news. Understand it.
+# Qyudal
 
-Qyudal is the world's first multi-agent AI news intelligence platform built for Gen Z. While every other news app hands you a single, often biased take — Qyudal runs 7 AI agents in parallel to give you the full picture in under 4 seconds.
+**A multi-agent news intelligence engine.** Qyudal doesn't just surface the news — its agents ingest, explain, predict, debate, fact-check, and brief it for you, so you see every side of a story and decide where you stand.
 
-## 🚀 Features
+Built for the **International AI Agents Hackathon**.
 
-- **Lite Mode** — Instagram-style vertical swipe feed with AI 2-line summaries and confidence scores
-- **Lit Mode** — 7 AI agents firing in parallel: Explain · Predict · Debate · Timeline · Visualize · Notes · Fact-Check
-- **Morning Brief** — AI-curated top 5 global stories with importance ratings, fresh every day
-- **Interactive** — Daily quizzes, brain teasers, and streak tracking
-- **Lifestyle Layer** — AI horoscope, recipe guides, health routines
+---
 
-## 🧠 How It Works
+## What it does
 
-For any news story, 7 purpose-built agents run simultaneously:
+News today gives you one headline, one angle, one implied opinion. Getting the *full* picture means manually hunting across sources, weighing conflicting viewpoints, and fact-checking as you go — slow work almost nobody actually does. Qyudal automates that workflow.
+
+For any story, **7 AI agents work in parallel** and return a complete analysis in under 4 seconds:
 
 | Agent | What it does |
-|-------|-------------|
-| Explain | Breaks down the story in simple terms |
-| Predict | Forecasts where the story is heading |
-| Debate | Surfaces opposing viewpoints |
-| Timeline | Builds the story's history |
-| Visualize | Creates a visual summary |
-| Notes | Extracts key takeaways |
-| Fact-Check | Cross-checks claims across sources |
+|-------|--------------|
+| **Explain** | What happened, root causes, what's next, why it matters |
+| **Predict** | 3 weighted future scenarios |
+| **Debate** | Opposing perspectives + a neutral synthesis |
+| **Timeline** | Chronological build-up of events |
+| **Visualize** | Cause-and-effect flow of the story |
+| **Notes** | TL;DR, key facts, and study questions |
+| **Fact-Check** | A confidence score on every story |
 
-## 🛠️ Tech Stack
+## Features
 
-| Layer | Tech |
-|-------|------|
-| Frontend | React Native (Expo), JavaScript ES2023 |
-| AI / LLM | Groq Cloud API, Llama 3.3 70B |
-| Data | NewsAPI.org, parallel topic queries |
-| Auth | Firebase Authentication, Google Sign-In |
-| DevTools | Expo Go, Node.js, Git, VSCode |
+- **Lite Mode** — a fast, vertical, swipeable live-news feed across Geopolitics, Tech & AI, Economy, India, Climate, and more
+- **Lit Mode** — tap any story to run the full 7-agent deep analysis
+- **Morning Brief** — an AI-curated daily digest of the top stories
+- **Confidence Score** — every story is rated for source credibility and completeness
+- **Secure accounts** — Firebase email/password auth with saved sessions
+- Plus learning & lifestyle sections (study, health, success stories, puzzles)
 
-## ⚡ Performance
+## Tech stack
 
-- 7 agents orchestrated with `Promise.all()` for true parallelism
-- Full analysis returned in **under 4 seconds**
-- 60fps swipe animations via native-driver Animated API + FlatList windowing
-- In-memory category cache to handle API rate limits
+- **React Native + Expo** (JavaScript)
+- **Google Gemini** (primary LLM) with **Groq / Llama 3.3** fallback for fast inference
+- **NewsAPI** for live multi-source story ingestion
+- **Firebase** (Authentication + Firestore)
 
-## 🎯 Built For
+The key architectural win is running the 7 agents **in parallel** (`Promise.all`) rather than sequentially — cutting analysis from 20–30s down to under 4s.
 
-**AlgoFest Hackathon 2026** — AI & Machine Learning Track
+---
 
-Solving a real problem: 4.4 billion Gen Z users globally are underserved by news platforms that summarize without context, and inform without understanding.
+## Run it locally
 
-## 🔮 What's Next
+**Prerequisites:** [Node.js (LTS)](https://nodejs.org), and the **Expo Go** app on your phone.
 
-- 🌐 Multilingual support — Hindi, Tamil, Bengali
-- 🎙️ Audio briefings for commuters
-- 🤝 Publisher API partnerships
-- 🕸️ Nexus Intelligence — cross-story entity relationship graph
-- 🔔 Smart notifications
-- 🏢 Qyudal for Enterprise — newsrooms and research teams
+```bash
+git clone https://github.com/AMSecretAgent/qyudal-app.git
+cd qyudal-app
+npm install
+```
 
-## 👩‍💻 Author
+### Add your API keys
 
-**Akansha Mishra**
+API keys are kept out of the repo. Create a file named **`secrets.js`** in the project root:
+
+```js
+export const NEWS_API_KEY   = 'YOUR_NEWSAPI_KEY';
+export const GROQ_API_KEY   = 'YOUR_GROQ_KEY';
+export const GEMINI_API_KEY = 'YOUR_GEMINI_KEY';
+```
+
+Get free keys here:
+- **NewsAPI** — https://newsapi.org
+- **Groq** — https://console.groq.com
+- **Gemini** — https://aistudio.google.com (Google AI Studio)
+
+> The Firebase config lives in `App.js`. It works as-is for the demo; if you fork this, swap in your own Firebase project's config.
+
+### Start the app
+
+```bash
+npx expo start
+```
+
+Scan the QR code with **Expo Go** on your phone, and Qyudal loads on your device.
+
+---
+
+## Team
+
+**Team UwU** · Akansha Mishra
+
+Built with AI-assisted (vibe) coding for the International AI Agents Hackathon.
