@@ -1,4 +1,4 @@
-# Qyudal->
+# Qyudal-
 
 **A multi-agent news intelligence engine.** Qyudal doesn't just surface the news — its agents ingest, explain, predict, debate, fact-check, and brief it for you, so you see every side of a story and decide where you stand.
 
